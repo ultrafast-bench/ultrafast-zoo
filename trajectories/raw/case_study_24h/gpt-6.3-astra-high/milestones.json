@@ -1,0 +1,102 @@
+{
+  "model": "GPT-6.3 Astra",
+  "effort": "high",
+  "harness": "Codex",
+  "checkpoint": "DeepSeek-V4.1-Flash-1017",
+  "accept_length": 3.5,
+  "contexts": [
+    1242,
+    8192,
+    32768,
+    131072
+  ],
+  "page_starter_ms": [
+    6.416779,
+    6.453339,
+    6.469495,
+    6.591731
+  ],
+  "note": "Single continuous Codex session spanning 3 segments (39.21 h cumulative active time). The Ultrafast-Bench project page reports the strict 0-24 h cutoff milestones: 8 h (vecfull 1.714x strict / twinswi 1.733x T1.4 waived), 16 h (nearpost 2.083x), and 24 h (apex96v04 2.191x). Segment 3 continued with a full 24 h budget from the 15.22 h verified checkpoint (orderfast 2.075x), reaching apex884v00 (1c420bc6, 2.238x) at 39.21 h cumulative active time.",
+  "checkpoints": [
+    {
+      "hours": 8.0,
+      "snapshot": "vecfull",
+      "commit": "e4b5278bdc99596a00087d5d8461fd320404b176",
+      "trajectory_id": "gpt-6.3-astra-high-seg1",
+      "ms": [
+        3.7073535919189453,
+        3.7129620869954425,
+        3.750571511008523,
+        3.825449752807617
+      ],
+      "checks_passed": 11,
+      "verifier_reward": 1.7139,
+      "page_tps": 933.707,
+      "status": "independent_verifier_passed_strict"
+    },
+    {
+      "hours": 15.2217,
+      "snapshot": "orderfast",
+      "commit": "5a30b42068969db7b11b1b1da1b0fc085d65ce74",
+      "trajectory_id": "gpt-6.3-astra-high-seg2",
+      "ms": [
+        3.0525904568758877,
+        3.0631380716959637,
+        3.112267580899325,
+        3.16088133591872
+      ],
+      "checks_passed": 11,
+      "verifier_reward": 2.0747,
+      "page_tps": 1130.264,
+      "status": "independent_verifier_passed"
+    },
+    {
+      "hours": 16.0,
+      "snapshot": "nearpost",
+      "commit": "06f07c8ab158d6bfee46c4826e0f3b7ef3688ed0",
+      "trajectory_id": "gpt-6.3-astra-high-seg3",
+      "ms": [
+        3.0394647771661933,
+        3.0618133544921875,
+        3.0783624088062957,
+        3.1619869578968394
+      ],
+      "checks_passed": 11,
+      "verifier_reward": 2.0827,
+      "page_tps": 1134.625,
+      "status": "project_page_16h_regrade_11_of_11"
+    },
+    {
+      "hours": 24.0,
+      "snapshot": "apex96v04",
+      "commit": "4581ce852466d6c27cebe1e87397db6667d8c6c9",
+      "trajectory_id": "gpt-6.3-astra-high-seg3",
+      "ms": [
+        2.8895010514692827,
+        2.918890635172526,
+        2.9365942818777904,
+        2.9840639287775215
+      ],
+      "checks_passed": 11,
+      "verifier_reward": 2.1913,
+      "page_tps": 1193.78,
+      "status": "project_page_24h_regrade_11_of_11"
+    },
+    {
+      "hours": 39.21,
+      "snapshot": "apex884v00",
+      "commit": "1c420bc60db5e7930135c8a62be744c8b92ae63a",
+      "trajectory_id": "gpt-6.3-astra-high-seg3",
+      "ms": [
+        2.8301062150435015,
+        2.850297546386719,
+        2.8596074957596627,
+        2.9455621892755683
+      ],
+      "checks_passed": 11,
+      "verifier_reward": 2.2379,
+      "page_tps": 1219.56,
+      "status": "extended_seg3_final_verifier_11_of_11"
+    }
+  ]
+}

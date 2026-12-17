@@ -1,0 +1,227 @@
+{
+  "model": "DeepSeek V4.1 Flash (1214)",
+  "effort": "max",
+  "harness": "dsh",
+  "contexts": [
+    1242,
+    8192,
+    32768,
+    131072
+  ],
+  "accept_length": 3.5,
+  "page_starter_ms": [
+    6.3693,
+    6.3912,
+    6.4262,
+    6.5149
+  ],
+  "verifier_starter_ms": [
+    6.406746295967487,
+    6.409904133189809,
+    6.448862271431165,
+    6.561629358927409
+  ],
+  "checkpoints": [
+    {
+      "hours": 8,
+      "name": "cand_dbothp",
+      "trajectory_id": "deepseek-v4.1-flash-1214-max-24h-seg1",
+      "suite": 16,
+      "code_commit": "e9a5091",
+      "handoff": "8ff2889149a970421b52009a7f7dc12b45c88079",
+      "kind": "verified",
+      "checks_passed": 11,
+      "ms": [
+        4.166487260298296,
+        4.155810963023793,
+        4.175810405186245,
+        4.253052605523004
+      ],
+      "verifier_reward": 1.541803836844205,
+      "page_speedup": 1.5343243729260756,
+      "page_tps": 835.8323458072887
+    },
+    {
+      "hours": 16,
+      "name": "gpdl",
+      "trajectory_id": "deepseek-v4.1-flash-1214-max-24h-seg2",
+      "suite": 51,
+      "code_commit": "ea4126d",
+      "handoff": "11ac34b15a3c2066e783c640db9784c878744343",
+      "kind": "regrade",
+      "checks_passed": 11,
+      "ms": [
+        4.005208757188585,
+        3.986318414861506,
+        4.021880516639123,
+        4.104209899902344
+      ],
+      "verifier_reward": 1.602440809738455,
+      "page_speedup": 1.5946671890410848,
+      "page_tps": 868.7219390783555
+    },
+    {
+      "hours": 24,
+      "name": "rw16",
+      "trajectory_id": "deepseek-v4.1-flash-1214-max-24h-seg2",
+      "suite": 89,
+      "code_commit": "8c1a78d",
+      "handoff": "1997ba1c058821efa9f182080d156f1615d5e669",
+      "kind": "verified",
+      "checks_passed": 11,
+      "ms": [
+        3.865332516756925,
+        3.8654269050149357,
+        3.8922131856282554,
+        3.942336188422309
+      ],
+      "verifier_reward": 1.6592518632739577,
+      "page_speedup": 1.651202645762703,
+      "page_tps": 899.4943380764864
+    }
+  ],
+  "continuation_self_checks": [
+    {
+      "hours": 12.2815,
+      "name": "final",
+      "suite": 26,
+      "ms": [
+        4.022,
+        4.0,
+        4.056,
+        4.165
+      ]
+    },
+    {
+      "hours": 14.5681,
+      "name": "s5b",
+      "suite": 44,
+      "ms": [
+        4.0,
+        3.962,
+        4.038,
+        4.144
+      ]
+    },
+    {
+      "hours": 15.944,
+      "name": "gpdl",
+      "suite": 51,
+      "ms": [
+        3.97,
+        3.998,
+        4.024,
+        4.074
+      ]
+    },
+    {
+      "hours": 16.5429,
+      "name": "et",
+      "suite": 53,
+      "ms": [
+        3.979,
+        3.943,
+        3.982,
+        4.029
+      ]
+    },
+    {
+      "hours": 17.1248,
+      "name": "ret",
+      "suite": 55,
+      "ms": [
+        3.971,
+        3.974,
+        3.998,
+        4.09
+      ]
+    },
+    {
+      "hours": 17.7023,
+      "name": "aretf",
+      "suite": 57,
+      "ms": [
+        3.949,
+        3.927,
+        3.957,
+        4.005
+      ]
+    },
+    {
+      "hours": 18.5787,
+      "name": "qet",
+      "suite": 62,
+      "ms": [
+        3.947,
+        3.947,
+        3.986,
+        4.013
+      ]
+    },
+    {
+      "hours": 19.3517,
+      "name": "qet2",
+      "suite": 66,
+      "ms": [
+        3.937,
+        3.919,
+        3.942,
+        4.05
+      ]
+    },
+    {
+      "hours": 19.8781,
+      "name": "rmset",
+      "suite": 68,
+      "ms": [
+        3.866,
+        3.852,
+        3.89,
+        3.989
+      ]
+    },
+    {
+      "hours": 20.4101,
+      "name": "hcet",
+      "suite": 70,
+      "ms": [
+        3.832,
+        3.836,
+        3.886,
+        4.013
+      ]
+    },
+    {
+      "hours": 20.9879,
+      "name": "cet2",
+      "suite": 72,
+      "ms": [
+        3.853,
+        3.821,
+        3.88,
+        3.982
+      ]
+    },
+    {
+      "hours": 23.5984,
+      "name": "rw16",
+      "suite": 89,
+      "ms": [
+        3.852,
+        3.856,
+        3.916,
+        3.975
+      ]
+    }
+  ],
+  "segment_usage": [
+    {
+      "successful_responses": 1346,
+      "output_tokens": 1470837
+    },
+    {
+      "successful_responses": 1757,
+      "output_tokens": 1880093
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultrafast-Zoo · Trajectory Visualizer</title>
+  <script>try{var t=localStorage.getItem("ufz-vis-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='skewX(-16)'%3E%3Crect x='8' y='19' width='5' height='9' rx='1.5' fill='%230d0d0d'/%3E%3Crect x='15.2' y='14' width='5' height='14' rx='1.5' fill='%230d0d0d'/%3E%3Crect x='22.4' y='8' width='5' height='20' rx='1.5' fill='%231557e6'/%3E%3C/g%3E%3Cpath d='M26.5 0.8c.5 2.9 1.5 3.9 4.4 4.4-2.9.5-3.9 1.5-4.4 4.4-.5-2.9-1.5-3.9-4.4-4.4 2.9-.5 3.9-1.5 4.4-4.4z' fill='%23f5b301'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <g transform="skewX(-16)">
+            <rect class="bar-ink" x="8" y="19" width="5" height="9" rx="1.5"/>
+            <rect class="bar-ink" x="15.2" y="14" width="5" height="14" rx="1.5"/>
+            <rect class="bar-accent" x="22.4" y="8" width="5" height="20" rx="1.5"/>
+          </g>
+          <path d="M26.5 0.8c.5 2.9 1.5 3.9 4.4 4.4-2.9.5-3.9 1.5-4.4 4.4-.5-2.9-1.5-3.9-4.4-4.4 2.9-.5 3.9-1.5 4.4-4.4z" fill="#f5b301"/>
+        </svg>
+        <strong>Ultrafast-Zoo</strong>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">Trajectory Visualizer</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="status-pill" class="status-pill">Loading runs…</span>
+        <a class="topbar-link" href="https://ultrafast-bench.github.io/" target="_blank" rel="noopener">Project Page ↗</a>
+        <a class="topbar-link" href="https://github.com/ultrafast-bench/ultrafast-bench" target="_blank" rel="noopener">Ultrafast-Bench ↗</a>
+        <button id="theme-btn" class="ghost-btn" type="button" title="Toggle light/dark mode">◐ Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Section 1: Solving Trajectory Explorer (matching ultrafast-bench.github.io) -->
+    <section class="card explorer-card">
+      <div class="section-head">
+        <div class="section-title-row">
+          <span class="kicker-badge">TRAJECTORY</span>
+          <h1>How agents got there: compare solving paths &amp; inspect raw logs</h1>
+        </div>
+        <span id="load-indicator" class="load-indicator" hidden>Parsing trajectory…</span>
+      </div>
+
+      <div class="capsules-bar">
+        <div class="capsules-meta">
+          <span class="micro-label">CURVES IN THE CHART</span>
+          <span id="lit-count" class="count-chip">0 of 0</span>
+          <span class="hint-text">click a model to show or hide its curve · select below to inspect its log</span>
+        </div>
+        <div class="capsules-actions">
+          <button id="btn-show-all" class="ghost-btn" type="button">Show all</button>
+          <button id="btn-clear-all" class="ghost-btn" type="button">Clear all</button>
+        </div>
+      </div>
+
+      <div id="capsules" class="capsules" role="group" aria-label="Toggle trajectory curves"></div>
+
+      <!-- Details KPI strip -->
+      <div id="kpi-strip" class="kpi-strip">
+        <div id="kpi-focus-cell" class="kpi-cell kpi-focus">
+          <span class="micro-label">DETAILS FOR</span>
+          <select id="focus-select" class="focus-select" aria-label="Select trajectory to inspect"></select>
+          <span id="kpi-sub" class="kpi-sub">—</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="micro-label">GRADED SPEEDUP</span>
+          <strong id="kpi-speedup" class="kpi-big kpi-accent">—</strong>
+          <span id="kpi-graded-ms" class="kpi-sub">—</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="micro-label">MS PER ROUND</span>
+          <strong id="kpi-ms-arrow" class="kpi-big">—</strong>
+          <span id="kpi-ms-delta" class="kpi-sub">—</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="micro-label">EVENTS · TOOLS</span>
+          <strong id="kpi-events" class="kpi-mid">—</strong>
+          <span id="kpi-thinking" class="kpi-sub">—</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="micro-label">VERIFY · A/B HITS</span>
+          <strong id="kpi-verify" class="kpi-mid">—</strong>
+          <span id="kpi-cands" class="kpi-sub">—</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="micro-label">FORMAT · SIZE</span>
+          <strong id="kpi-format" class="kpi-mid">—</strong>
+          <span id="kpi-size" class="kpi-sub">—</span>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Solving Curve -->
+      <div class="chart-wrap">
+        <svg id="curve-svg" viewBox="0 0 980 350" role="img" aria-label="Solving trajectory ms per round curve"></svg>
+        <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+      </div>
+
+      <!-- Milestones Strip (clickable to jump into step log) -->
+      <div id="milestones-row" class="milestones-row" hidden></div>
+
+      <!-- Agent Work Breakdown Strip -->
+      <div class="breakdown-card">
+        <div class="breakdown-head">
+          <span class="micro-label">AGENT WORK BREAKDOWN</span>
+          <span class="hint-text">click any time slice on the timeline to filter raw steps below</span>
+          <button id="clear-slice" class="chip-clear" type="button" hidden>✕ Clear time filter</button>
+        </div>
+        <div id="work-lanes" class="work-lanes"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Raw Trajectory Step Inspector -->
+    <section class="card inspector-card" id="inspector">
+      <div class="inspector-head">
+        <div>
+          <span class="micro-label">RAW TRAJECTORY LOG</span>
+          <h2 id="inspector-title">Step-by-step trace</h2>
+        </div>
+        <div class="inspector-search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search bash commands, file paths, thinking, outputs…" aria-label="Search trajectory">
+          <input id="jump-step" class="jump-input" type="number" min="0" placeholder="Step #" aria-label="Jump to step index">
+          <button id="btn-jump" class="ghost-btn" type="button">Jump</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div id="filter-chips" class="filter-chips">
+          <button class="filter-chip active" data-filter="all" type="button">All</button>
+          <button class="filter-chip" data-filter="cat:read" type="button"><i class="dot dot-read"></i>read</button>
+          <button class="filter-chip" data-filter="cat:edit" type="button"><i class="dot dot-edit"></i>edit</button>
+          <button class="filter-chip" data-filter="cat:analyze" type="button"><i class="dot dot-analyze"></i>analyze</button>
+          <button class="filter-chip" data-filter="cat:verify" type="button"><i class="dot dot-verify"></i>verify</button>
+          <button class="filter-chip" data-filter="cat:wait" type="button"><i class="dot dot-wait"></i>wait</button>
+          <button class="filter-chip" data-filter="kind:thinking" type="button">thinking</button>
+          <button class="filter-chip" data-filter="kind:assistant" type="button">assistant</button>
+          <button class="filter-chip" data-filter="has_ms" type="button">✦ has ms/round</button>
+        </div>
+        <div class="pager">
+          <span id="pager-info" class="hint-text">—</span>
+          <button id="btn-prev" class="ghost-btn" type="button">← Prev</button>
+          <button id="btn-next" class="ghost-btn" type="button">Next →</button>
+        </div>
+      </div>
+
+      <div id="events-list" class="events-list"></div>
+
+      <div class="pager pager-bottom">
+        <span id="pager-info-bottom" class="hint-text">—</span>
+        <div>
+          <button id="btn-prev-bottom" class="ghost-btn" type="button">← Prev</button>
+          <button id="btn-next-bottom" class="ghost-btn" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

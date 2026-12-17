@@ -1,0 +1,112 @@
+diff --git a/engine/engine.py b/engine/engine.py
+index 8d5f301..b8ceae1 100644
+--- a/engine/engine.py
++++ b/engine/engine.py
+@@ -160,6 +160,13 @@ class Engine:
+                   f"device free {free / 2**30:.1f} / {total / 2**30:.1f} GiB after weights + state")
+         from transformers import AutoTokenizer
+         tok = AutoTokenizer.from_pretrained(CKPT, trust_remote_code=True)
++        self.S.eos_token_id = None
++        self.prefill_finished = False
++        if getattr(args, "stop_at_eos", False):
++            if tok.eos_token_id is None:
++                raise ValueError("The checkpoint tokenizer has no EOS token")
++            self.S.eos_token_id = tok.eos_token_id
++            self.S.commit_positions = torch.arange(1, state.R_V + 1, dtype=torch.int32, device=self.S.dev)
+         self.eh = build_engram_tables(json.load(open(os.path.join(CKPT, "config.json")))["text_config"], tok,
+                                       self.S.dev)
+         self.c = rnd.Ctx(self.S, self.W, self.C, rank, world, self.eh)
+@@ -221,6 +228,9 @@ class Engine:
+         S.ctrl[1] = self.args.max_rounds
+         S.ctrl[5] = self.args.budget
+         S.ctrl[6] = 1  # the prefill token
++        self.prefill_finished = self.args.budget == 1 or first_token == S.eos_token_id
++        if self.prefill_finished:
++            S.ctrl[2] = 1
+         S.out_tokens.zero_()
+         S.out_commit.zero_()
+         S.stamps.zero_()
+@@ -232,6 +242,8 @@ class Engine:
+ 
+     # ------------------------------------------------------------------ run modes
+     def run_eager(self, n_rounds):
++        if self.prefill_finished:
++            return
+         for _ in range(n_rounds):
+             self.rnd.run_round(self.c, None, relaunch=False)
+             torch.cuda.synchronize()
+@@ -297,7 +309,8 @@ class Engine:
+         t0 = time.time()
+         with torch.cuda.stream(self.stream):
+             torch.cuda.nvtx.range_push("loop")
+-            self.graph.launch()
++            if not self.prefill_finished:
++                self.graph.launch()
+             self.stream.synchronize()
+             torch.cuda.nvtx.range_pop()
+         dt = time.time() - t0
+diff --git a/engine/server.py b/engine/server.py
+index edfbac5..d7c3c3b 100644
+--- a/engine/server.py
++++ b/engine/server.py
+@@ -55,7 +55,8 @@ class Server:
+         self.dist, self.torch, self.blocks = dist, torch, blocks
+         t0 = time.time()
+         eargs = argparse.Namespace(max_ctx=args.max_ctx, max_rounds=args.max_rounds, n_layers=None, trace_level=0,
+-                                   prefix_state=args.prefix_state, first_token=1, budget=32)
++                                   prefix_state=args.prefix_state, first_token=1, budget=32,
++                                   stop_at_eos=args.stop_at_eos)
+         self.eng = Engine(rank, world, eargs)
+         self.t_load = time.time() - t0
+         eng = self.eng
+@@ -432,6 +433,7 @@ def main(worker_entry=worker):
+     ap.add_argument("--warm-lengths", default="16,1242,8192,20000,32768,max",
+                     help="prompt lengths of the allocator warm-up prefills after capture ('max' = max_ctx - 64)")
+     ap.add_argument("--idle-timeout", type=float, default=1800)
++    ap.add_argument("--stop-at-eos", action="store_true", help="stop on the first committed checkpoint EOS token")
+     ap.add_argument("--dry-run", action="store_true", help="validate jobs, stub results, no CUDA / no ranks")
+     ap.add_argument("--prefix-state", default=os.path.join(_REF,
+                                                            "dump", "prefill_state_rank{rank}.pt"))
+diff --git a/engine/tail.py b/engine/tail.py
+index dd990a7..ca597d1 100644
+--- a/engine/tail.py
++++ b/engine/tail.py
+@@ -15,6 +15,14 @@ def kt_prepare(c):
+     body(c)
+ 
+ 
++def limit_commit_at_eos(tokens, count, remaining, positions, eos):
++    """All tensors stay on device. Only committed tokens within the remaining budget are visible."""
++    visible = torch.minimum(count, remaining.to(count.dtype))
++    sentinel = positions.numel() + 1
++    first = torch.where(tokens == eos, positions, sentinel).amin().view(1)
++    return torch.minimum(visible, first), first <= visible
++
++
+ def block_kt(c, relaunch: bool):
+     from .blocks import block_kt as body
+     S = c.S
+@@ -25,11 +33,19 @@ def block_kt(c, relaunch: bool):
+     rnd = S.ctrl[0:1]
+     row = torch.clamp(rnd, max=S.max_rounds - 1)
+     S.out_tokens.index_copy_(0, row, S.kt_out.view(1, R_V))
+-    S.out_commit.index_copy_(0, row, S.kt_commit)
+-    S.out_correct.index_copy_(0, row, S.kt_correct)
+-    kcopy(S.ctrl[6:7], S.ctrl[6:7] + S.kt_commit.to(torch.int64))
++    commit, correct = S.kt_commit, S.kt_correct
++    if S.eos_token_id is not None:
++        commit, at_eos = limit_commit_at_eos(S.kt_out, commit, S.ctrl[5:6] - S.ctrl[6:7],
++                                             S.commit_positions, S.eos_token_id)
++        correct = torch.minimum(correct, commit)
++    S.out_commit.index_copy_(0, row, commit)
++    S.out_correct.index_copy_(0, row, correct)
++    kcopy(S.ctrl[6:7], S.ctrl[6:7] + commit.to(torch.int64))
+     kcopy(rnd, rnd + 1)
+-    kcopy(S.ctrl[2:3], (S.ctrl[6:7] >= S.ctrl[5:6]).to(torch.int64))  # stop once the budget is reached
++    stop = S.ctrl[6:7] >= S.ctrl[5:6]
++    if S.eos_token_id is not None:
++        stop = stop | at_eos
++    kcopy(S.ctrl[2:3], stop.to(torch.int64))
+     if relaunch:
+         from . import rt
+         rt.tail_relaunch(S.ctrl)

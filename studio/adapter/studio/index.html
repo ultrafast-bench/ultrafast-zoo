@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-model="__LOCAL_MODEL__" data-output-limit="__OUTPUT_LIMIT__">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=localStorage.getItem("ufb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ultrafast-Bench · Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='skewX(-16)'%3E%3Crect x='8' y='19' width='5' height='9' rx='1.5' fill='%230d0d0d'/%3E%3Crect x='15.2' y='14' width='5' height='14' rx='1.5' fill='%230d0d0d'/%3E%3Crect x='22.4' y='8' width='5' height='20' rx='1.5' fill='%231557e6'/%3E%3C/g%3E%3Cpath d='M26.5 0.8c.5 2.9 1.5 3.9 4.4 4.4-2.9.5-3.9 1.5-4.4 4.4-.5-2.9-1.5-3.9-4.4-4.4 2.9-.5 3.9-1.5 4.4-4.4z' fill='%23f5b301'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Ultrafast-Bench Studio home">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <g transform="skewX(-16)">
+            <rect class="bar-ink" x="8" y="19" width="5" height="9" rx="1.5"/>
+            <rect class="bar-ink" x="15.2" y="14" width="5" height="14" rx="1.5"/>
+            <rect class="bar-accent" x="22.4" y="8" width="5" height="20" rx="1.5"/>
+          </g>
+          <path class="spark" d="M26.5 0.8c.5 2.9 1.5 3.9 4.4 4.4-2.9.5-3.9 1.5-4.4 4.4-.5-2.9-1.5-3.9-4.4-4.4 2.9-.5 3.9-1.5 4.4-4.4z" fill="#f5b301"/>
+        </svg>
+        <strong>Ultrafast-Bench</strong>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Studio</span>
+      </a>
+      <div class="topbar-actions">
+        <span id="connection" role="status">Connecting…</span>
+        <a class="topbar-link" href="https://ultrafast-bench.github.io/" target="_blank" rel="noopener">Project Page ↗</a>
+        <a class="topbar-link" href="https://github.com/ultrafast-bench/ultrafast-bench" target="_blank" rel="noopener">Ultrafast-Bench ↗</a>
+        <a class="topbar-link" href="https://github.com/NaiveAI-Labs/NaiveRT/tree/main/apps/studio" target="_blank" rel="noopener" title="Studio frontend built on open-source NaiveRT Studio">NaiveRT Studio ↗</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="ti-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="ti-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <button id="new-chat" class="quiet" type="button">New chat <span aria-hidden="true">＋</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="connection-toolbar">
+      <details id="endpoint-settings" class="endpoint-settings">
+        <summary>API connection <span id="endpoint-current">Not configured</span></summary>
+        <div class="connection-info">
+          <span id="connection-result" role="status" aria-live="polite">Not checked</span>
+          <small>Check connection sends a one-token streaming test. Does not add to your chat.</small>
+        </div>
+        <form hidden id="quick-setup-form" autocomplete="off">
+          <label for="quick-setup">Quick setup · paste one line</label>
+          <div class="endpoint-row"><input id="quick-setup" type="password" autocomplete="off" spellcheck="false" placeholder="https://api.example.com sk-… deepseek-v4.1-flash" aria-describedby="quick-setup-help"><button id="quick-connect" class="quiet" type="submit">Apply &amp; check</button></div>
+          <p id="quick-setup-help">Format: URL API_KEY [MODEL]. The key uses bearer authentication; omit it for public APIs. The pasted line is cleared after applying.</p>
+        </form>
+        <form hidden id="endpoint-form">
+          <label for="endpoint-url">API endpoint URL</label>
+          <div class="endpoint-row"><input id="endpoint-url" type="url" placeholder="https://api.example.com" autocomplete="off" spellcheck="false" aria-describedby="endpoint-help"><button id="endpoint-connect" class="quiet" type="submit">Use endpoint</button></div>
+          <label for="endpoint-model">Model</label><input id="endpoint-model" type="text" value="deepseek-v4.1-flash" required autocomplete="off" spellcheck="false">
+          <div class="auth-fields">
+            <label for="auth-type">Authentication</label>
+            <select id="auth-type"><option value="none">None</option><option value="bearer">Bearer token</option><option value="api-key">API key (x-api-key)</option><option value="basic">HTTP Basic</option></select>
+            <label id="auth-user-field" hidden>Username<input id="auth-username" type="text" autocomplete="off" spellcheck="false"></label>
+            <label id="auth-secret-field" hidden><span id="auth-secret-label">Token</span><input id="auth-secret" type="password" autocomplete="off" spellcheck="false"></label>
+            <label class="auth-cookie"><input id="auth-cookies" type="checkbox"> Include endpoint cookies</label>
+            <button id="auth-clear" class="quiet" type="button">Clear credentials</button>
+            <p>Credentials are remembered in this browser by default, including after reload. Clear credentials or edit the endpoint URL to remove them. They go directly to the selected API.</p>
+          </div>
+          <p id="endpoint-help">Use a server origin or complete /v1/messages URL. Settings are saved in this browser. Changing endpoint or model starts a new chat.</p>
+          <p id="endpoint-error" role="status" hidden></p>
+        </form>
+      </details>
+      <div class="connection-health">
+        <button id="check-connection" class="quiet" type="button" title="Send a one-token streaming test" disabled>Check connection</button>
+      </div>
+      <div id="runtime-switcher" class="runtime-switcher" hidden>
+        <label for="runtime-select">Artifact</label>
+        <select id="runtime-select" aria-label="Select Ultrafast-Zoo runtime artifact"></select>
+        <button id="runtime-switch" class="quiet switch-btn" type="button">Switch</button>
+        <span id="runtime-switch-status" class="runtime-switch-status" role="status" aria-live="polite"></span>
+      </div>
+      <div id="queue-status" class="queue-status" tabindex="0" role="status" aria-live="polite" aria-atomic="true" title="Server-wide waiting requests, excluding the running request; refreshed every 2 seconds.">
+        <span>Queued <strong id="queue-count">—</strong></span><span id="queue-detail" class="sr-only">Configure an endpoint to see its queue</span>
+      </div>
+    </div>
+
+    <div id="switch-progress" class="switch-progress" role="status" aria-live="polite" hidden>
+      <div class="switch-progress-head">
+        <span class="switch-progress-label">
+          <span class="switch-dot" aria-hidden="true"></span>
+          <strong id="switch-progress-title">Switching runtime…</strong>
+          <span id="switch-progress-stage">Keeping GPU weights loaded…</span>
+        </span>
+        <span class="switch-progress-meta">
+          <span id="switch-progress-pct">0%</span>
+          <span aria-hidden="true">·</span>
+          <span id="switch-progress-elapsed">0.0 s</span>
+        </span>
+      </div>
+      <div id="switch-progress-bar-wrap" class="switch-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="switch-progress-fill" class="switch-progress-fill"></div>
+      </div>
+    </div>
+
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <ul class="hero-tags" aria-label="Runtime configuration">
+        <li class="lead">Live Studio</li>
+        <li>DeepSeek-V4.1-Flash</li>
+        <li>TP4 · Batch 1</li>
+        <li>Multimodal-Enabled</li>
+        <li>Autonomous Kernels</li>
+      </ul>
+      <h1 id="welcome-title">
+        Ideas at
+        <span class="uf-wrap">
+          <span class="uf uf-lead">ultrafast</span>
+          <svg class="h1-spark" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0c.55 3.3 1.7 4.45 5 5-3.3.55-4.45 1.7-5 5-.55-3.3-1.7-4.45-5-5 3.3-.55 4.45-1.7 5-5z" fill="#f5b301"/></svg>
+        </span>
+        <br>inference speed.
+      </h1>
+      <p class="welcome-sub">Test agent-built single-stream decode runtimes live — generate a poster, a tiny playable app, or a same-image multi-turn vision chat and watch the streaming throughput curve in real time.</p>
+      <div class="examples" aria-label="Example prompts">
+        <button type="button" data-example="tetris">
+          <span class="example-art tetris-art" aria-hidden="true">
+            <span class="tetris-piece"><i></i><i></i><i></i><i></i></span>
+            <span class="tetris-floor">▪ ▪ ▪ ▪ ▪</span>
+          </span>
+          <span class="example-label"><strong>Write a tetris</strong><span>Playable HTML · Interactive <b>↗</b></span></span>
+        </button>
+        <button type="button" data-example="poster">
+          <span class="example-art poster-art" aria-hidden="true">
+            <span>ULTRA<br>FAST.</span>
+            <i>✦</i>
+          </span>
+          <span class="example-label"><strong>Make a poster</strong><span>Illustration in pure SVG <b>↗</b></span></span>
+        </button>
+        <button type="button" data-example="app">
+          <span class="example-art app-art" aria-hidden="true">
+            <span class="mini-title">FOCUS TIMER</span>
+            <span class="mini-clock">25:00</span>
+            <span class="mini-button">Start session</span>
+          </span>
+          <span class="example-label"><strong>Build a tiny app</strong><span>HTML that actually runs <b>↗</b></span></span>
+        </button>
+        <button type="button" data-example="explain">
+          <span class="example-art orbit-art" aria-hidden="true">
+            <i></i><i></i><i></i><span>●</span>
+          </span>
+          <span class="example-label"><strong>Make it click</strong><span>An interactive explanation <b>↗</b></span></span>
+        </button>
+        <button type="button" data-example="vision">
+          <span class="example-art vision-art" aria-hidden="true">
+            <span class="vision-frame">
+              <span class="vision-bars"><i></i><i></i><i></i></span>
+              <span class="vision-tag">0 ms ViT · KV</span>
+            </span>
+            <span class="vision-turns"><span>Turn 1</span><i>→</i><span>Turn 2</span></span>
+          </span>
+          <span class="example-label"><strong>Vision multi-turn</strong><span>Multimodal-enabled <b>↗</b></span></span>
+        </button>
+      </div>
+      <div class="benchmark-prompts">
+        <button id="pelican-preset" class="benchmark-prompt" type="button">Try the pelican SVG benchmark ↗</button>
+        <button id="pelican-thinking-preset" class="benchmark-prompt" type="button">Pelican with thinking ↗</button>
+        <button id="vision-two-image-preset" class="benchmark-prompt benchmark-prompt-accent" type="button">✦ 2-turn 2-image demo (multimodal-enabled) ↗</button>
+      </div>
+    </section>
+
+    <section id="conversation" aria-label="Conversation"></section>
+    <div id="notice" role="status" hidden></div>
+
+    <div class="bottom-area">
+      <div id="performance-panel" class="performance-panel" hidden>
+        <section id="rate-panel" class="rate-panel" aria-label="Streamed generation speed curve" hidden>
+          <div class="curve-heading"><span><strong>Streamed tok/s</strong><span class="curve-key thinking-key">Thinking</span><span class="curve-key output-key">Output</span></span></div>
+          <svg id="rate-chart" viewBox="0 0 960 188" role="img" aria-label="Streamed generation speed" hidden>
+            <g class="curve-grid"><path id="curve-grid" d="M46 28H930 M46 91H930 M46 154H930"/></g>
+            <g class="curve-labels"><text id="curve-top" x="37" y="32" text-anchor="end"></text><text id="curve-mid" x="37" y="95" text-anchor="end"></text><text id="curve-zero" x="37" y="158" text-anchor="end">0</text><text id="curve-start" x="46" y="178">0 s</text><text id="curve-end" x="930" y="178" text-anchor="end"></text></g>
+            <path id="curve-thinking" class="curve-line thinking-line"/><path id="curve-output" class="curve-line output-line"/>
+            <circle id="curve-thinking-dot" class="thinking-dot" r="3.5" hidden/><circle id="curve-output-dot" class="output-dot" r="3.5" hidden/>
+          </svg>
+          <p id="curve-empty" class="curve-empty">Waiting for generation…</p>
+        </section>
+        <section id="metrics" class="metrics" aria-label="Latest request metrics" hidden>
+          <div class="metric peak-metric" title="Highest sampled rate on the curve"><span>Peak streamed TPS</span><strong id="peak-tps">—</strong></div>
+          <div class="metric"><span>Thinking <small>tokens</small></span><strong id="thinking-tps">—</strong></div>
+          <div class="metric output-metric"><span>Decode <small>tok/s</small></span><strong id="answer-tps">—</strong></div>
+          <div class="metric"><span>Generated tokens</span><strong id="token-count">—</strong></div>
+          <div class="metric"><span id="ttft-label">TTFT <small>incl. queue</small></span><strong id="ttft">—</strong></div>
+          <div class="metric" title="Time waiting for this runtime’s worker; gateway queueing is not included"><span>Queue wait</span><strong id="queue-wait">—</strong></div>
+        </section>
+        <section id="bench-eq-panel" class="bench-eq-panel" aria-label="Ultrafast-Bench normalized equivalent TPS" hidden>
+          <span class="bench-eq-badge"><span class="spark-glyph" aria-hidden="true">✦</span> Ultrafast-Bench Metric</span>
+          <span class="bench-eq-label">Equiv. TPS at <strong>3.5 tok/round</strong> <small>(50% accept)</small></span>
+          <div class="bench-eq-value-row"><strong id="bench-eq-tps">—</strong><span>tok/s</span></div>
+          <p id="bench-eq-sub" class="bench-eq-sub">Waiting for verified decode rounds…</p>
+          <p class="bench-eq-note"><strong>Shown on the Ultrafast-Bench leaderboard</strong> — normalizes engine speed to a fixed 3.5 tokens/round so prompt-dependent draft acceptance does not skew comparisons.</p>
+        </section>
+      </div>
+      <details id="request-details" class="request-details" hidden>
+        <summary>Measurement details <span id="details-summary"></span></summary>
+        <div class="segment-details">
+          <div><strong>Thinking</strong><span id="thinking-detail">Available after completion</span><span id="thinking-stream"></span></div>
+          <div><strong>Output</strong><span id="answer-detail">Available after completion</span><span id="answer-stream"></span></div>
+          <div><strong>Request</strong><span id="elapsed">Elapsed 0.0 s</span><span id="phase">Ready</span></div>
+        </div>
+        <p>Queue wait is reported by the runtime. TTFT after queue subtracts that wait from the browser’s total time to first content; network and gateway delays remain included. Older servers show total TTFT and an unknown queue wait.</p>
+        <p>Curve: received tok/s over a rolling ~1 s window, sampled every 200 ms. Peak is the highest sampled rate. Prefill and finalization are excluded.</p>
+        <p>Decode TPS uses the engine’s decode wall time. Streamed TPS = generated tokens received after the first content batch ÷ time from first to last content batch. Both exclude prefill and finalization; TTFT and total elapsed are separate. Streamed TPS requires server token-progress metadata; text length and event counts are never used as token counts.</p>
+        <dl id="detail-values"></dl><details><summary>Raw measurement</summary><pre id="measurement-json"></pre></details>
+      </details>
+
+      <div id="followup-bar" class="followup-bar" aria-label="Same-image follow-up prompts" hidden></div>
+
+      <form id="composer" class="composer">
+        <div id="image-tray" class="image-tray" aria-label="Attached images" hidden></div>
+        <label class="sr-only" for="prompt">Message</label>
+        <textarea id="prompt" rows="1" placeholder="Ask DeepSeek-V4.1-Flash to build something, drop/paste an image, or pick a benchmark above…"></textarea>
+        <div class="seed-bar"><label hidden class="seed-label">Seed <input id="seed" type="number" min="0" max="9007199254740991" step="1" value="4" required></label><button hidden id="lucky-draw" type="button" disabled title="Start a new chat with a new seed. Use the draft prompt, or rerun the last prompt when the composer is empty. Previous messages are cleared.">⚄ Lucky draw</button><span id="seed-hint">Fresh chat · greedy decode · supports images (paste or attach)</span></div>
+        <div class="composer-bar">
+          <div class="composer-options">
+            <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+            <button id="attach-image" class="attach-btn" type="button" title="Attach image(s) for multimodal input (or paste / drag & drop)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-4.5-4.5L7 20"/></svg>
+              <span>Image</span>
+            </button>
+            <span class="option-divider"></span>
+            <label class="thinking-toggle"><input id="thinking" type="checkbox"><span class="spark-glyph" aria-hidden="true">✦</span> Thinking</label>
+            <span class="option-divider"></span>
+            <label class="limit-label" for="max-tokens">Max tokens <input id="max-tokens" type="number" value="__OUTPUT_LIMIT__" max="__OUTPUT_LIMIT__" min="1" step="1" aria-describedby="token-limit"></label>
+          </div>
+          <div class="send-actions"><span class="key-hint">Shift + Enter for a new line</span><button id="stop" class="stop" type="button" hidden>Stop <span aria-hidden="true">■</span></button><button id="send" class="send" type="submit" aria-label="Send message" disabled>↑</button></div>
+        </div>
+      </form>
+      <details class="request-settings"><summary>Dataset-style prompts</summary><div id="dataset-presets" class="settings-fields"></div></details>
+      <details class="request-settings"><summary>Request settings</summary><div class="settings-fields"><label hidden>Thinking budget hint <input id="thinking-budget" type="number" min="1024" step="1" value="1024"></label><label><input id="artifact-guidance" type="checkbox" checked> Add artifact-formatting instructions</label></div><p>Disable formatting instructions to send your prompt without an added system message. This runtime uses greedy decoding. Thinking and answer tokens share the output limit.</p></details>
+      <footer>
+        <span id="model-name">Connecting to the model…</span>
+        <span id="token-limit"></span>
+        <span>Built on open-source <a href="https://github.com/NaiveAI-Labs/NaiveRT/tree/main/apps/studio" target="_blank" rel="noopener">NaiveRT Studio ↗</a> (<a href="https://github.com/NaiveAI-Labs/NaiveRT" target="_blank" rel="noopener">NaiveAI-Labs/NaiveRT</a>) · <a href="https://github.com/ultrafast-bench/ultrafast-bench" target="_blank" rel="noopener">Ultrafast-Bench ↗</a></span>
+      </footer>
+    </div>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        var next = dark ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("ufb-theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

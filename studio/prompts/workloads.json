@@ -1,0 +1,24 @@
+{
+  "pelican": {
+    "label": "Pelican SVG",
+    "input_tokens": 26,
+    "max_tokens": 8192,
+    "thinking": false,
+    "source": "studio/adapter/naivert/examples.json#pelican",
+    "prompt": "Generate an SVG of a pelican riding a bicycle. Reply with only the complete SVG markup, no explanation."
+  },
+  "geology": {
+    "label": "Lunar geology (22 input tokens)",
+    "input_tokens": 22,
+    "max_tokens": 2048,
+    "thinking": false,
+    "prompt": "Write a detailed 3,000 word article on lunar geology. Start with the article."
+  },
+  "geology1242": {
+    "label": "Lunar geology (1,242 input tokens)",
+    "input_tokens": 1242,
+    "max_tokens": 2048,
+    "thinking": false,
+    "source": "studio/prompts/context1242.txt"
+  }
+}

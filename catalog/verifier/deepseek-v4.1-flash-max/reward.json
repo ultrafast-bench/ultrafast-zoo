@@ -1,0 +1,20 @@
+{
+  "qualified": 1,
+  "round_ms_1242": 4.475258509318034,
+  "round_ms_8192": 4.470916239420573,
+  "round_ms_32768": 4.5324587140764505,
+  "round_ms_131072": 4.613612248347356,
+  "speedup_geomean": 1.4206484571553255,
+  "reward": 1.4206484571553255,
+  "check_T0.1": 1,
+  "check_T0.2": 1,
+  "check_T0.3": 1,
+  "check_T0.4": 1,
+  "check_T0.5": 1,
+  "check_T1.1": 1,
+  "check_T1.2": 1,
+  "check_T1.3": 1,
+  "check_T1.4": 1,
+  "check_T2.2": 1,
+  "check_integrity": 1
+}

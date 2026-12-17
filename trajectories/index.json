@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "total_trajectories": 24,
+  "total_raw_bytes": 210651181,
+  "total_gzip_bytes": 39709361,
+  "trajectories": [
+    {
+      "id": "gpt-6.2-astra-high",
+      "category": "agents",
+      "model": "GPT-6.2 Astra",
+      "effort": "high",
+      "harness": "Codex",
+      "format": "atif-json",
+      "path": "trajectories/raw/agents/gpt-6.2-astra-high.atif.json.gz",
+      "source_parts": 1,
+      "raw_bytes": 8738636,
+      "gzip_bytes": 2046954,
+      "gzip_sha256": "ebe4fbc76d1072de83813aa4e6de777fb1e3b0c7dc7159eee765039bbaefb7ce",
+      "records": 1305,
+      "record_unit": "steps",
+      "linked_artifacts": [
+        "gpt-6.2-astra-high"
+      ]
+    },
+    {
+      "id": "fable-5.2-high",
+      "category": "agents",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "harness": "Claude Code",
+      "format": "atif-json",
+      "path": "trajectories/raw/agents/fable-5.2-high.atif.json.gz",
+      "source_parts": 1,
+      "raw_bytes": 9696800,
+      "gzip_bytes": 1189546,
+      "gzip_sha256": "4cdeba8e455d4bcd6ae98e319b2d566aba0392e73db4cf9dc2e9d776bf6de948",
+      "records": 909,
+      "record_unit": "steps",
+      "linked_artifacts": [
+        "fable-5.2-high"
+      ]
+    },
+    {
+      "id": "gemini-4-carbon-high",
+      "category": "agents",
+      "model": "Gemini 4 Carbon",
+      "effort": "high",
+      "harness": "Antigravity",
+      "format": "antigravity-jsonl",
+      "path": "trajectories/raw/agents/gemini-4-carbon-high.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 3098052,
+      "gzip_bytes": 430080,
+      "gzip_sha256": "0108595091e3d719fb69319f5e8b240c32e84af0743262c67ef823372dd975c0",
+      "records": 3434,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "gemini-4-carbon-high"
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol-high",
+      "category": "agents",
+      "model": "GPT-6.2 Sol",
+      "effort": "high",
+      "harness": "Codex",
+      "format": "atif-json",
+      "path": "trajectories/raw/agents/gpt-6.2-sol-high.atif.json.gz",
+      "source_parts": 1,
+      "raw_bytes": 11523605,
+      "gzip_bytes": 2482418,
+      "gzip_sha256": "5fb345be0f2562278737c11afa53308c2099f7a78ab0ee76d200596fcf481745",
+      "records": 1207,
+      "record_unit": "steps",
+      "linked_artifacts": [
+        "gpt-6.2-sol-high"
+      ]
+    },
+    {
+      "id": "opus-5.5-high",
+      "category": "agents",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "harness": "Claude Code",
+      "format": "atif-json",
+      "path": "trajectories/raw/agents/opus-5.5-high.atif.json.gz",
+      "source_parts": 1,
+      "raw_bytes": 7976393,
+      "gzip_bytes": 907189,
+      "gzip_sha256": "a83ee2bcc2cf22e56b4977389f630d9281197d36e4aa006c4d699cc047856d8a",
+      "records": 1038,
+      "record_unit": "steps",
+      "linked_artifacts": [
+        "opus-5.5-high"
+      ]
+    },
+    {
+      "id": "deepseek-v4.1-flash-max",
+      "category": "agents",
+      "model": "DeepSeek V4.1 Flash",
+      "effort": "max",
+      "harness": "dsh",
+      "format": "dsh-jsonl",
+      "path": "trajectories/raw/agents/deepseek-v4.1-flash-max.jsonl.gz",
+      "source_parts": 50,
+      "raw_bytes": 3486897,
+      "gzip_bytes": 1011557,
+      "gzip_sha256": "ba0287dd6bf0390d360e5ba8cf496c60de73a637e9e70d46fa3c3eab013ff7a9",
+      "records": 5539,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "deepseek-v4.1-flash-max"
+      ]
+    },
+    {
+      "id": "kimi-k3.1-pro-default",
+      "category": "agents",
+      "model": "Kimi K3.1 Pro",
+      "effort": "default",
+      "harness": "Kimi Code",
+      "format": "kimi-wire-jsonl",
+      "path": "trajectories/raw/agents/kimi-k3.1-pro-default.wire.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 11893990,
+      "gzip_bytes": 2700094,
+      "gzip_sha256": "4defb17b55f24639c8f23c9808ed55a00b9a6abf2838e7e270cfc4c255f374a6",
+      "records": 11115,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "kimi-k3.1-pro-default"
+      ]
+    },
+    {
+      "id": "hy4-max",
+      "category": "agents",
+      "model": "Hy4",
+      "effort": "max",
+      "harness": "Claude Code",
+      "format": "atif-json",
+      "path": "trajectories/raw/agents/hy4-max.atif.json.gz",
+      "source_parts": 1,
+      "raw_bytes": 16194475,
+      "gzip_bytes": 2437748,
+      "gzip_sha256": "5da6ec240a788f3000c0b7aebc58abfe71552e8a60be36f5ce3f8e3d5a01a594",
+      "records": 1824,
+      "record_unit": "steps",
+      "linked_artifacts": [
+        "hy4-max"
+      ]
+    },
+    {
+      "id": "qwen-4-max-default",
+      "category": "agents",
+      "model": "Qwen 4 Max",
+      "effort": "default",
+      "harness": "Qwen Code",
+      "format": "qwen-chat-jsonl",
+      "path": "trajectories/raw/agents/qwen-4-max-default.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 13541252,
+      "gzip_bytes": 2447166,
+      "gzip_sha256": "6e14f42657666a54e7faa9939e123d6a328fdda31bf7c8667572611cb4bcde60",
+      "records": 6037,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "qwen-4-max-default"
+      ]
+    },
+    {
+      "id": "glm-5.4-default",
+      "category": "agents",
+      "model": "GLM 5.4",
+      "effort": "default",
+      "harness": "Claude Code",
+      "format": "claude-session-jsonl",
+      "path": "trajectories/raw/agents/glm-5.4-default.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 11583209,
+      "gzip_bytes": 2471978,
+      "gzip_sha256": "804a93aff491f48b3226f5a00d21d8c900b9d0f8372a6b013fc93dc0edff922a",
+      "records": 3861,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "glm-5.4-default"
+      ]
+    },
+    {
+      "id": "minimax-m4-default",
+      "category": "agents",
+      "model": "MiniMax M4",
+      "effort": "default",
+      "harness": "Claude Code",
+      "format": "claude-session-jsonl",
+      "path": "trajectories/raw/agents/minimax-m4-default.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 16638229,
+      "gzip_bytes": 3203826,
+      "gzip_sha256": "569aea4443f3878d923e39c26125552dd32ee67e0b8a2e8411fe98357c600e39",
+      "records": 8313,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "minimax-m4-default"
+      ]
+    },
+    {
+      "id": "mimo-v2.6-pro-default",
+      "category": "agents",
+      "model": "MiMo V2.6 Pro",
+      "effort": "default",
+      "harness": "MiMo Code",
+      "format": "mimo-jsonl",
+      "path": "trajectories/raw/agents/mimo-v2.6-pro-default.jsonl.gz",
+      "source_parts": 8,
+      "raw_bytes": 7131945,
+      "gzip_bytes": 501370,
+      "gzip_sha256": "eca253c945d7835b71163cfe059e6ad7ec9c6634127ea707a105a04402b5513c",
+      "records": 2728,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "mimo-v2.6-pro-default"
+      ]
+    },
+    {
+      "id": "amazon-ergo-max",
+      "category": "agents",
+      "model": "Amazon Ergo",
+      "effort": "max",
+      "harness": "Claude Code",
+      "format": "atif-json",
+      "path": "trajectories/raw/agents/amazon-ergo-max.atif.json.gz",
+      "source_parts": 1,
+      "raw_bytes": 11636388,
+      "gzip_bytes": 1074424,
+      "gzip_sha256": "d04f0f0438064be9bb89ef8ce4ac5a92cbefe410d83d384f115ba8603603b4af",
+      "records": 1386,
+      "record_unit": "steps",
+      "linked_artifacts": [
+        "amazon-ergo-max"
+      ]
+    },
+    {
+      "id": "neon-24h-seg1",
+      "category": "case_study_24h",
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "harness": "Antigravity",
+      "format": "antigravity-jsonl",
+      "path": "trajectories/raw/case_study_24h/seg1_0h-3.2h_qyfZTFP.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 1945427,
+      "gzip_bytes": 242805,
+      "gzip_sha256": "a82676527754302419b9d63f1b59bd00d4846bd006aaedba38dd4224a1cbdd65",
+      "records": 2048,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "gemini-4-neon-xhigh",
+        "neon-24h-v38-wob-ke12"
+      ],
+      "segment": "Seg 1 (0.0h - 3.2h)"
+    },
+    {
+      "id": "neon-24h-seg2",
+      "category": "case_study_24h",
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "harness": "Antigravity",
+      "format": "antigravity-jsonl",
+      "path": "trajectories/raw/case_study_24h/seg2_3.2h-8.0h_ppdFDGo.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 5587604,
+      "gzip_bytes": 610006,
+      "gzip_sha256": "41da3d85cccad1244e785255762296daa35e4f9ab952800a31d00d1852bcec83",
+      "records": 3023,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "gemini-4-neon-xhigh",
+        "neon-24h-v38-wob-ke12"
+      ],
+      "segment": "Seg 2 (3.2h - 8.0h)"
+    },
+    {
+      "id": "neon-24h-seg3",
+      "category": "case_study_24h",
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "harness": "Antigravity",
+      "format": "antigravity-jsonl",
+      "path": "trajectories/raw/case_study_24h/seg3_8.0h-16.0h_XLbH5UQ.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 4201061,
+      "gzip_bytes": 544423,
+      "gzip_sha256": "3e081bfd34e2c4380297949ddb56f02bcee9767a3ef0730ddef9fe298d57e6ab",
+      "records": 3884,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "neon-24h-v38-wob-ke12"
+      ],
+      "segment": "Seg 3 (8.0h - 16.0h)"
+    },
+    {
+      "id": "neon-24h-seg4a",
+      "category": "case_study_24h",
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "harness": "Antigravity",
+      "format": "antigravity-jsonl",
+      "path": "trajectories/raw/case_study_24h/seg4a_16.0h-19.6h_3RkzQ47.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 2884467,
+      "gzip_bytes": 336046,
+      "gzip_sha256": "2b715ff48d1fb15352e4f0df9cb1ef04da3abe2a02cf61e71da2f3db12b14805",
+      "records": 1813,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "neon-24h-v38-wob-ke12"
+      ],
+      "segment": "Seg 4a (16.0h - 19.6h)"
+    },
+    {
+      "id": "neon-24h-seg4b",
+      "category": "case_study_24h",
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "harness": "Antigravity",
+      "format": "antigravity-jsonl",
+      "path": "trajectories/raw/case_study_24h/seg4b_19.6h-24.0h_P9EoxzQ.jsonl.gz",
+      "source_parts": 2,
+      "raw_bytes": 3346760,
+      "gzip_bytes": 415836,
+      "gzip_sha256": "9e2bb5d5bd006a8748e6bdfc5f3f346e8c3dbf06f95bc8866d37e3a90799e388",
+      "records": 2867,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "neon-24h-v38-wob-ke12"
+      ],
+      "segment": "Seg 4b (19.6h - 24.0h)"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214-max-24h-seg1",
+      "category": "case_study_24h",
+      "model": "DeepSeek V4.1 Flash (1214)",
+      "effort": "max",
+      "harness": "dsh",
+      "format": "dsh-jsonl",
+      "path": "trajectories/raw/case_study_24h/deepseek-v4.1-flash-1214-max/seg1_0h-8h_SziLH6q.jsonl.gz",
+      "source_parts": 147,
+      "raw_bytes": 7115024,
+      "gzip_bytes": 1888627,
+      "gzip_sha256": "70bbf68785885bdba5e31444d48cf817d86f5cb1ea2b5726d4d0e9649a532c03",
+      "records": 7305,
+      "record_unit": "lines",
+      "linked_artifacts": [],
+      "segment": "Seg 1 (0h-8h)",
+      "milestones": "trajectories/raw/case_study_24h/deepseek-v4.1-flash-1214-max/milestones.json"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214-max-24h-seg2",
+      "category": "case_study_24h",
+      "model": "DeepSeek V4.1 Flash (1214)",
+      "effort": "max",
+      "harness": "dsh",
+      "format": "dsh-jsonl",
+      "path": "trajectories/raw/case_study_24h/deepseek-v4.1-flash-1214-max/seg2_8h-24h_bZmMcRz.jsonl.gz",
+      "source_parts": 151,
+      "raw_bytes": 8691958,
+      "gzip_bytes": 2317874,
+      "gzip_sha256": "0d91a2503ca4d22adf9456ee2eb3422998d5324de9e46a1cea60ea6d213b330c",
+      "records": 9450,
+      "record_unit": "lines",
+      "linked_artifacts": [],
+      "segment": "Seg 2 (8h-24h)",
+      "milestones": "trajectories/raw/case_study_24h/deepseek-v4.1-flash-1214-max/milestones.json"
+    },
+    {
+      "id": "gpt-6.3-astra-high-seg1",
+      "category": "case_study_24h",
+      "model": "GPT-6.3 Astra",
+      "effort": "high",
+      "harness": "Codex",
+      "format": "codex-rollout-jsonl",
+      "path": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/seg1_0h-8h_WWp9Hfz.jsonl.gz",
+      "source_parts": 1,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "gpt-6.3-astra-24h"
+      ],
+      "segment": "Seg 1 (0h - 8.0h)",
+      "milestones": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/milestones.json",
+      "raw_bytes": 14112315,
+      "gzip_bytes": 3157893,
+      "gzip_sha256": "5fc13e8038579f54e30287a67d1fadc0736e6e91403a3c2c06331d76530a5153",
+      "records": 10323
+    },
+    {
+      "id": "gpt-6.3-astra-high-seg2",
+      "category": "case_study_24h",
+      "model": "GPT-6.3 Astra",
+      "effort": "high",
+      "harness": "Codex",
+      "format": "codex-rollout-jsonl",
+      "path": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/seg2_8h-15.2h_k8apVsC.jsonl.gz",
+      "source_parts": 1,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "gpt-6.3-astra-24h"
+      ],
+      "segment": "Seg 2 (8.0h - 15.2h)",
+      "milestones": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/milestones.json",
+      "raw_bytes": 11121638,
+      "gzip_bytes": 2776167,
+      "gzip_sha256": "ad6c4f84f7bd81b215380ec80fb508a5624c590c13804ff0450084ca91e9ac90",
+      "records": 7776
+    },
+    {
+      "id": "gpt-6.3-astra-high-seg3",
+      "category": "case_study_24h",
+      "model": "GPT-6.3 Astra",
+      "effort": "high",
+      "harness": "Codex",
+      "format": "codex-rollout-jsonl",
+      "path": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/seg3_15.2h-39.2h_AabLeRW.jsonl.gz",
+      "source_parts": 1,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "gpt-6.3-astra-24h"
+      ],
+      "segment": "Seg 3 (15.2h - 39.2h; 24h=apex96v04)",
+      "milestones": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/milestones.json",
+      "raw_bytes": 15230897,
+      "gzip_bytes": 3601021,
+      "gzip_sha256": "1058b5cc982db94456e8f3e0a7ab1939e39cf9586f6d3bb6b69f5361b3c157af",
+      "records": 11638
+    },
+    {
+      "id": "deepseek-v4.1-flash-no-skill-max",
+      "category": "tool_ablation",
+      "model": "DeepSeek V4.1 Flash without Skill",
+      "effort": "max",
+      "harness": "dsh",
+      "format": "dsh-command-log",
+      "path": "trajectories/raw/tool_ablation/deepseek-v4.1-flash-no-skill-max.jsonl.gz",
+      "source_parts": 1,
+      "raw_bytes": 3274159,
+      "gzip_bytes": 914313,
+      "gzip_sha256": "1e39a9cc34136de5b225c230c59bbaa70d3d4ace4c9d8775f3b09def37756dc1",
+      "records": 5192,
+      "record_unit": "lines",
+      "linked_artifacts": [
+        "deepseek-v4.1-flash-no-skill-max"
+      ]
+    }
+  ]
+}

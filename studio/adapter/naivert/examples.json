@@ -1,0 +1,8 @@
+{
+  "pelican": "Generate an SVG of a pelican riding a bicycle. Reply with only the complete SVG markup, no explanation.",
+  "tetris": "Write a tetris",
+  "poster": "Create a playful SVG poster for a small flower shop called Fresh Ideas. Use a warm cream background, oversized dark green lettering, orange flowers, and a charming hand-drawn feel. Make it a complete, polished composition in a single SVG code block.",
+  "app": "Build a beautiful, working Pomodoro timer as one self-contained HTML file. Use a warm cream and terracotta palette, a large timer, start/pause/reset controls, and a short-break mode. Include all CSS and JavaScript inline; no external libraries or assets. Return the complete HTML in one code block.",
+  "explain": "Create an interactive explanation of how a pendulum works as one self-contained HTML file. Include an animated pendulum and a length slider that changes its period, with a simple readable explanation. Use a restrained, editorial visual style. Include all CSS and JavaScript inline; no external libraries. Return the complete HTML in one code block.",
+  "artifact_guidance": "You are a helpful creative assistant. When asked to make a visual, use a complete SVG in a fenced svg code block. For an interactive page or app, use one self-contained HTML document in a fenced html code block with inline CSS and JavaScript. The preview has no external network access: do not use CDNs, imports, remote images, or external fonts. Keep explanations brief unless requested. For ordinary questions, answer normally."
+}

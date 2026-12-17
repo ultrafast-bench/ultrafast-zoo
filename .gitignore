@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+.pytest_cache/
+work/
+restored/
+studio/results/raw/*.partial.*
+studio/results/raw/*.server.log
+studio/results/raw/*.queue.log
+studio/results/raw/*.bridge.log
+studio/results/http_compare/

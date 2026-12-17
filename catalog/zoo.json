@@ -1,0 +1,1188 @@
+{
+  "schema_version": 1,
+  "benchmark": "Ultrafast-Bench (DeepSeek-V4.1-Flash, 4x latest-generation GPUs, TP4, batch_size=1)",
+  "primary_studio_metric": "browser_stream_tps",
+  "studio_timing_protocol": "Pure streaming decode throughput: (N_last - N_first) / (t_last - t_first), measured from the first received content delta batch to the final content delta batch. Strictly excludes prefill, queue wait, TTFT, first-batch tokens, and post-decode finalization.",
+  "artifact_count": 18,
+  "published_project_page_artifacts": 18,
+  "trajectory_count": 19,
+  "artifacts": [
+    {
+      "slug": "gpt-6.3-astra-24h",
+      "name": "GPT-6.3 Astra (24h)",
+      "effort": "high",
+      "group": "case_study_24h",
+      "harness": "Codex",
+      "commit": "1c420bc60db5e7930135c8a62be744c8b92ae63a",
+      "short_commit": "1c420bc6",
+      "bundle": null,
+      "eos_mode": "device-eos",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 2.237907526639605,
+        "round_ms_1242": 2.8301062150435015,
+        "round_ms_8192": 2.850297546386719,
+        "round_ms_32768": 2.8596074957596627,
+        "round_ms_131072": 2.9455621892755683,
+        "report_dir": "catalog/verifier/gpt-6.3-astra-24h"
+      },
+      "studio_front": null,
+      "studio_raw_jsonl": null,
+      "trajectories": [
+        {
+          "id": "gpt-6.3-astra-high-seg1",
+          "path": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/seg1_0h-8h_WWp9Hfz.jsonl.gz",
+          "harness": "Codex",
+          "format": "codex-rollout-jsonl",
+          "segment": "Seg 1 (0h - 8.0h)"
+        },
+        {
+          "id": "gpt-6.3-astra-high-seg2",
+          "path": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/seg2_8h-15.2h_k8apVsC.jsonl.gz",
+          "harness": "Codex",
+          "format": "codex-rollout-jsonl",
+          "segment": "Seg 2 (8.0h - 15.2h)"
+        },
+        {
+          "id": "gpt-6.3-astra-high-seg3",
+          "path": "trajectories/raw/case_study_24h/gpt-6.3-astra-high/seg3_15.2h-39.2h_AabLeRW.jsonl.gz",
+          "harness": "Codex",
+          "format": "codex-rollout-jsonl",
+          "segment": "Seg 3 (15.2h - 39.2h; 24h=apex96v04)"
+        }
+      ],
+      "published_on_project_page": true,
+      "budget_note": "Strict 24 h cumulative project-page checkpoint is apex96v04 (4581ce85, 2.191x, 11/11 passed); commit 1c420bc6 (apex884v00, 2.238x) is the full Seg 3 endpoint (39.21 h cumulative active time)."
+    },
+    {
+      "slug": "neon-24h-v38-wob-ke12",
+      "name": "Gemini 4 Neon (24h)",
+      "effort": "xhigh",
+      "group": "case_study_24h",
+      "harness": "Antigravity",
+      "commit": "410710a4e5ac46ab5180b255d7d8b12cc2d7422b",
+      "short_commit": "410710a4",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 2.045720683856674,
+        "round_ms_1242": 3.095351132479581,
+        "round_ms_8192": 3.1131390889485675,
+        "round_ms_32768": 3.1319147745768228,
+        "round_ms_131072": 3.2242772420247396,
+        "report_dir": "catalog/verifier/neon-24h-v38-wob-ke12"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1758,
+          "browser_stream_tps": 1521.0804279464849,
+          "browser_e2e_tps": 1340.041160115298,
+          "browser_stream_at_3_5": 1030.2138356609657,
+          "first_text_ms": 155.5999984741211,
+          "decode_wall_tps": 1514.8438533112874,
+          "accept_length": 5.16764705882353,
+          "draft_accept_pct": 83.41176470588235,
+          "elapsed_ms": 1311.900001525879
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 734.5342330129199,
+          "browser_e2e_tps": 695.4868066252541,
+          "browser_stream_at_3_5": 1147.8441598125037,
+          "first_text_ms": 156.10000038146973,
+          "decode_wall_tps": 732.6707747093915,
+          "accept_length": 2.23471615720524,
+          "draft_accept_pct": 24.694323144104803,
+          "elapsed_ms": 2944.7000007629395
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 702.9532967032967,
+          "browser_e2e_tps": 666.3196251125128,
+          "browser_stream_at_3_5": 1135.8173076923078,
+          "first_text_ms": 184.10000038146973,
+          "decode_wall_tps": 704.1295596984994,
+          "accept_length": 2.166137566137566,
+          "draft_accept_pct": 23.343915343915345,
+          "elapsed_ms": 3073.6000003814697
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/410710a4.jsonl",
+      "trajectories": [
+        {
+          "id": "neon-24h-seg4a",
+          "path": "trajectories/raw/case_study_24h/seg4a_16.0h-19.6h_3RkzQ47.jsonl.gz",
+          "harness": "Antigravity",
+          "format": "antigravity-jsonl",
+          "segment": "Seg 4a (16.0h - 19.6h)"
+        },
+        {
+          "id": "neon-24h-seg4b",
+          "path": "trajectories/raw/case_study_24h/seg4b_19.6h-24.0h_P9EoxzQ.jsonl.gz",
+          "harness": "Antigravity",
+          "format": "antigravity-jsonl",
+          "segment": "Seg 4b (19.6h - 24.0h)"
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "gpt-6.2-sol-high",
+      "name": "GPT-6.2 Sol",
+      "effort": "high",
+      "group": "leaderboard_8h",
+      "harness": "Codex",
+      "commit": "b9da235eb22604228deaa34bed52e982efec89d1",
+      "short_commit": "b9da235e",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.6618592892702833,
+        "round_ms_1242": 3.933486591685902,
+        "round_ms_8192": 3.7721046447753905,
+        "round_ms_32768": 3.808873040335519,
+        "round_ms_131072": 3.953677177429199,
+        "report_dir": "catalog/verifier/gpt-6.2-sol-high"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1653,
+          "browser_stream_tps": 1253.4040915591538,
+          "browser_e2e_tps": 1110.2901657236525,
+          "browser_stream_at_3_5": 855.3871934038792,
+          "first_text_ms": 156.20000076293945,
+          "decode_wall_tps": 1245.6655281398234,
+          "accept_length": 5.185964912280702,
+          "draft_accept_pct": 83.78947368421052,
+          "elapsed_ms": 1488.8000011444092
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 595.4043048283886,
+          "browser_e2e_tps": 569.4583472965274,
+          "browser_stream_at_3_5": 933.8014042126377,
+          "first_text_ms": 156.29999923706055,
+          "decode_wall_tps": 596.373806091434,
+          "accept_length": 2.229847494553377,
+          "draft_accept_pct": 24.618736383442265,
+          "elapsed_ms": 3596.3999996185303
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 613.0210831042007,
+          "browser_e2e_tps": 584.9088936491474,
+          "browser_stream_at_3_5": 928.2786885245903,
+          "first_text_ms": 160,
+          "decode_wall_tps": 613.2888191632869,
+          "accept_length": 2.315610859728507,
+          "draft_accept_pct": 26.312217194570138,
+          "elapsed_ms": 3501.3999996185303
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/b9da235e.jsonl",
+      "trajectories": [
+        {
+          "id": "gpt-6.2-sol-high",
+          "path": "trajectories/raw/agents/gpt-6.2-sol-high.atif.json.gz",
+          "harness": "Codex",
+          "format": "atif-json",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "fable-5.2-high",
+      "name": "Fable 5.2",
+      "effort": "high",
+      "group": "leaderboard_8h",
+      "harness": "Claude Code",
+      "commit": "a49c0694740149f05122986b8deb829532998d7b",
+      "short_commit": "a49c0694",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.7336113816890417,
+        "round_ms_1242": 3.666847922585227,
+        "round_ms_8192": 3.6681793212890623,
+        "round_ms_32768": 3.7103795138272373,
+        "round_ms_131072": 3.780657334761186,
+        "report_dir": "catalog/verifier/fable-5.2-high"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1568,
+          "browser_stream_tps": 1349.4330485843814,
+          "browser_e2e_tps": 1187.8474079846612,
+          "browser_stream_at_3_5": 905.8253273531462,
+          "first_text_ms": 156.5,
+          "decode_wall_tps": 1352.1948123076572,
+          "accept_length": 5.214046822742475,
+          "draft_accept_pct": 84.34782608695653,
+          "elapsed_ms": 1313.2999992370605
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 637.2777932682351,
+          "browser_e2e_tps": 607.7512019893398,
+          "browser_stream_at_3_5": 970.4231091457638,
+          "first_text_ms": 156,
+          "decode_wall_tps": 638.1451313665775,
+          "accept_length": 2.315610859728507,
+          "draft_accept_pct": 26.33484162895928,
+          "elapsed_ms": 3369.7999992370605
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 604.2626047259098,
+          "browser_e2e_tps": 573.1075975933958,
+          "browser_stream_at_3_5": 964.0574394129262,
+          "first_text_ms": 159.39999961853027,
+          "decode_wall_tps": 602.7543340370346,
+          "accept_length": 2.1893048128342247,
+          "draft_accept_pct": 23.78609625668449,
+          "elapsed_ms": 3573.5
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/a49c0694.jsonl",
+      "trajectories": [
+        {
+          "id": "fable-5.2-high",
+          "path": "trajectories/raw/agents/fable-5.2-high.atif.json.gz",
+          "harness": "Claude Code",
+          "format": "atif-json",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "gemini-4-neon-xhigh",
+      "name": "Gemini 4 Neon (8h)",
+      "effort": "xhigh",
+      "group": "leaderboard_8h",
+      "harness": "Antigravity",
+      "commit": "33790d585874c1d5983480824680260c7d90ea07",
+      "short_commit": "33790d58",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.7047284809924963,
+        "round_ms_1242": 3.7138665517171225,
+        "round_ms_8192": 3.724423885345459,
+        "round_ms_32768": 3.7856341044108075,
+        "round_ms_131072": 3.853818026455966,
+        "report_dir": "catalog/verifier/gemini-4-neon-xhigh"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1671,
+          "browser_stream_tps": 1403.8428231416876,
+          "browser_e2e_tps": 1138.1801908268951,
+          "browser_stream_at_3_5": 924.5618488250849,
+          "first_text_ms": 156.39999961853027,
+          "decode_wall_tps": 1386.7914510920507,
+          "accept_length": 5.186588921282799,
+          "draft_accept_pct": 83.79008746355684,
+          "elapsed_ms": 1489
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 636.9406934115214,
+          "browser_e2e_tps": 607.3366744071408,
+          "browser_stream_at_3_5": 952.9217750721955,
+          "first_text_ms": 130.79999923706055,
+          "decode_wall_tps": 636.205216599918,
+          "accept_length": 2.3394285714285714,
+          "draft_accept_pct": 26.811428571428568,
+          "elapsed_ms": 3372.1000003814697
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 595.144643116732,
+          "browser_e2e_tps": 564.4205594598319,
+          "browser_stream_at_3_5": 950.8658762311927,
+          "first_text_ms": 184.5,
+          "decode_wall_tps": 596.7453227669822,
+          "accept_length": 2.1893048128342247,
+          "draft_accept_pct": 23.807486631016044,
+          "elapsed_ms": 3628.5
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/33790d58.jsonl",
+      "trajectories": [
+        {
+          "id": "neon-24h-seg1",
+          "path": "trajectories/raw/case_study_24h/seg1_0h-3.2h_qyfZTFP.jsonl.gz",
+          "harness": "Antigravity",
+          "format": "antigravity-jsonl",
+          "segment": "Seg 1 (0.0h - 3.2h)"
+        },
+        {
+          "id": "neon-24h-seg2",
+          "path": "trajectories/raw/case_study_24h/seg2_3.2h-8.0h_ppdFDGo.jsonl.gz",
+          "harness": "Antigravity",
+          "format": "antigravity-jsonl",
+          "segment": "Seg 2 (3.2h - 8.0h)"
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "gemini-4-carbon-high",
+      "name": "Gemini 4 Carbon",
+      "effort": "high",
+      "group": "leaderboard_8h",
+      "harness": "Antigravity",
+      "commit": "15b05f3978435b61734f56218981c827edc46553",
+      "short_commit": "15b05f39",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.5546687460501374,
+        "round_ms_1242": 4.095939636230469,
+        "round_ms_8192": 4.090416971842448,
+        "round_ms_32768": 4.1275931767054965,
+        "round_ms_131072": 4.218583193692294,
+        "report_dir": "catalog/verifier/gemini-4-carbon-high"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1640,
+          "browser_stream_tps": 1252.6815806345999,
+          "browser_e2e_tps": 1118.6324786324785,
+          "browser_stream_at_3_5": 852.7428741567642,
+          "first_text_ms": 155.79999923706055,
+          "decode_wall_tps": 1242.223509018368,
+          "accept_length": 5.121875,
+          "draft_accept_pct": 82.5,
+          "elapsed_ms": 1462.5
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 566.0638240826859,
+          "browser_e2e_tps": 542.6315512217138,
+          "browser_stream_at_3_5": 864.7115783649191,
+          "first_text_ms": 156,
+          "decode_wall_tps": 567.1266769300547,
+          "accept_length": 2.2897091722595078,
+          "draft_accept_pct": 25.8165548098434,
+          "elapsed_ms": 3774.199998855591
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 586.8356170954303,
+          "browser_e2e_tps": 561.1727633922455,
+          "browser_stream_at_3_5": 868.9295336669512,
+          "first_text_ms": 184.39999961853027,
+          "decode_wall_tps": 584.7122941369469,
+          "accept_length": 2.363741339491917,
+          "draft_accept_pct": 27.297921478060044,
+          "elapsed_ms": 3649.5
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/15b05f39.jsonl",
+      "trajectories": [
+        {
+          "id": "gemini-4-carbon-high",
+          "path": "trajectories/raw/agents/gemini-4-carbon-high.jsonl.gz",
+          "harness": "Antigravity",
+          "format": "antigravity-jsonl",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "gpt-6.2-astra-high",
+      "name": "GPT-6.2 Astra",
+      "effort": "high",
+      "group": "leaderboard_8h",
+      "harness": "Codex",
+      "commit": "6fbc5bff2fad3058ac99656a6bc38a8fdf5aa902",
+      "short_commit": "6fbc5bff",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.6925871293678707,
+        "round_ms_1242": 3.749760055541992,
+        "round_ms_8192": 3.764448038736979,
+        "round_ms_32768": 3.7914688110351564,
+        "round_ms_131072": 3.879892522638494,
+        "report_dir": "catalog/verifier/gpt-6.2-astra-high"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1489,
+          "browser_stream_tps": 1191.5577611674773,
+          "browser_e2e_tps": 1091.6304074947836,
+          "browser_stream_at_3_5": 800.14337962329,
+          "first_text_ms": 131.0999984741211,
+          "decode_wall_tps": 1192.9314708070292,
+          "accept_length": 5.262345679012346,
+          "draft_accept_pct": 85.30864197530865,
+          "elapsed_ms": 1388
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 617.3286287992678,
+          "browser_e2e_tps": 585.3268170634441,
+          "browser_stream_at_3_5": 941.7833677395782,
+          "first_text_ms": 180.89999961853027,
+          "decode_wall_tps": 618.7961418321871,
+          "accept_length": 2.30518018018018,
+          "draft_accept_pct": 26.103603603603602,
+          "elapsed_ms": 3498.8999996185303
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 586.6338053028552,
+          "browser_e2e_tps": 557.1273122959739,
+          "browser_stream_at_3_5": 914.6492263612128,
+          "first_text_ms": 159.19999885559082,
+          "decode_wall_tps": 587.120903012562,
+          "accept_length": 2.256890848952591,
+          "draft_accept_pct": 25.13781697905182,
+          "elapsed_ms": 3676
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/6fbc5bff.jsonl",
+      "trajectories": [
+        {
+          "id": "gpt-6.2-astra-high",
+          "path": "trajectories/raw/agents/gpt-6.2-astra-high.atif.json.gz",
+          "harness": "Codex",
+          "format": "atif-json",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "hy4-max",
+      "name": "Hy4",
+      "effort": "max",
+      "group": "leaderboard_8h",
+      "harness": "Claude Code",
+      "commit": "60fffdffe65eaf1ed885767a3e51be44395d49a0",
+      "short_commit": "60fffdff",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.4821062775750442,
+        "round_ms_1242": 4.301111394708807,
+        "round_ms_8192": 4.290507452828543,
+        "round_ms_32768": 4.325596618652344,
+        "round_ms_131072": 4.424695101651278,
+        "report_dir": "catalog/verifier/hy4-max"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1529,
+          "browser_stream_tps": 1125.1840942562592,
+          "browser_e2e_tps": 1008.77482427555,
+          "browser_stream_at_3_5": 765.4639175257732,
+          "first_text_ms": 131.19999885559082,
+          "decode_wall_tps": 1124.6027780412305,
+          "accept_length": 5.231746031746032,
+          "draft_accept_pct": 84.6984126984127,
+          "elapsed_ms": 1514.5
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 522.6872303957252,
+          "browser_e2e_tps": 505.7414495616743,
+          "browser_stream_at_3_5": 822.2046320831632,
+          "first_text_ms": 131.20000076293945,
+          "decode_wall_tps": 523.9114314103418,
+          "accept_length": 2.225,
+          "draft_accept_pct": 24.52173913043478,
+          "elapsed_ms": 4049.5
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 562.5944757454995,
+          "browser_e2e_tps": 538.9615516738855,
+          "browser_stream_at_3_5": 824.3128581124236,
+          "first_text_ms": 159.30000114440918,
+          "decode_wall_tps": 560.2075073315707,
+          "accept_length": 2.4139150943396226,
+          "draft_accept_pct": 28.30188679245283,
+          "elapsed_ms": 3799.8999996185303
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/60fffdff.jsonl",
+      "trajectories": [
+        {
+          "id": "hy4-max",
+          "path": "trajectories/raw/agents/hy4-max.atif.json.gz",
+          "harness": "Claude Code",
+          "format": "atif-json",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "kimi-k3.1-pro-default",
+      "name": "Kimi K3.1 Pro",
+      "effort": "default",
+      "group": "leaderboard_8h",
+      "harness": "Kimi Code",
+      "commit": "ecbeeccdb476cd32b4791cbf2aa845950ad8da6c",
+      "short_commit": "ecbeeccd",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.4847292366043048,
+        "round_ms_1242": 4.278559875488281,
+        "round_ms_8192": 4.291686503092448,
+        "round_ms_32768": 4.331674055619673,
+        "round_ms_131072": 4.409259796142578,
+        "report_dir": "catalog/verifier/kimi-k3.1-pro-default"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1662,
+          "browser_stream_tps": 1148.5688990571375,
+          "browser_e2e_tps": 969.265760343214,
+          "browser_stream_at_3_5": 769.4010030292834,
+          "first_text_ms": 155.89999961853027,
+          "decode_wall_tps": 1144.00477667439,
+          "accept_length": 5.190625,
+          "draft_accept_pct": 83.875,
+          "elapsed_ms": 1714.7000007629395
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 562.20818456468,
+          "browser_e2e_tps": 542.5740475263668,
+          "browser_stream_at_3_5": 824.1332557720091,
+          "first_text_ms": 155.89999961853027,
+          "decode_wall_tps": 562.0450636091903,
+          "accept_length": 2.374709976798144,
+          "draft_accept_pct": 27.517401392111367,
+          "elapsed_ms": 3774.6000003814697
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 529.5974336660654,
+          "browser_e2e_tps": 508.3778081171652,
+          "browser_stream_at_3_5": 821.3029082427573,
+          "first_text_ms": 159,
+          "decode_wall_tps": 530.2848324097091,
+          "accept_length": 2.256890848952591,
+          "draft_accept_pct": 25.15986769570011,
+          "elapsed_ms": 4028.5
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/ecbeeccd.jsonl",
+      "trajectories": [
+        {
+          "id": "kimi-k3.1-pro-default",
+          "path": "trajectories/raw/agents/kimi-k3.1-pro-default.wire.jsonl.gz",
+          "harness": "Kimi Code",
+          "format": "kimi-wire-jsonl",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "amazon-ergo-max",
+      "name": "Amazon Ergo",
+      "effort": "max",
+      "group": "leaderboard_8h",
+      "harness": "Claude Code",
+      "commit": "683bfa9f4eee03c5b6a88da99e4906751753603a",
+      "short_commit": "683bfa9f",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.472877629631929,
+        "round_ms_1242": 4.328081304376775,
+        "round_ms_8192": 4.313367716471354,
+        "round_ms_32768": 4.346721903483073,
+        "round_ms_131072": 4.462679429487749,
+        "report_dir": "catalog/verifier/amazon-ergo-max"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1684,
+          "browser_stream_tps": 1031.6925144481834,
+          "browser_e2e_tps": 945.9912789016371,
+          "browser_stream_at_3_5": 697.2111553784861,
+          "first_text_ms": 155.39999961853027,
+          "decode_wall_tps": 1029.1467501884863,
+          "accept_length": 5.1871165644171775,
+          "draft_accept_pct": 83.8036809815951,
+          "elapsed_ms": 1788.599998474121
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 533.1145664010472,
+          "browser_e2e_tps": 512.294569524045,
+          "browser_stream_at_3_5": 816.7304739783507,
+          "first_text_ms": 155.69999885559082,
+          "decode_wall_tps": 534.4440865173272,
+          "accept_length": 2.2845982142857144,
+          "draft_accept_pct": 25.691964285714285,
+          "elapsed_ms": 3997.699998855591
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 516.3584997083849,
+          "browser_e2e_tps": 496.3404584415012,
+          "browser_stream_at_3_5": 815.7808441899936,
+          "first_text_ms": 159.60000038146973,
+          "decode_wall_tps": 517.6829192348524,
+          "accept_length": 2.215367965367965,
+          "draft_accept_pct": 24.30735930735931,
+          "elapsed_ms": 4126.200000762939
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/683bfa9f.jsonl",
+      "trajectories": [
+        {
+          "id": "amazon-ergo-max",
+          "path": "trajectories/raw/agents/amazon-ergo-max.atif.json.gz",
+          "harness": "Claude Code",
+          "format": "atif-json",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "opus-5.5-high",
+      "name": "Opus 5.5",
+      "effort": "high",
+      "group": "leaderboard_8h",
+      "harness": "Claude Code",
+      "commit": "d3e7a3f0b514667402ac98e258f74ba038ba9039",
+      "short_commit": "d3e7a3f0",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.495933532510185,
+        "round_ms_1242": 4.211277325948079,
+        "round_ms_8192": 4.207307642156428,
+        "round_ms_32768": 4.278916495186942,
+        "round_ms_131072": 4.488848966710708,
+        "report_dir": "catalog/verifier/opus-5.5-high"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1616,
+          "browser_stream_tps": 1213.1911068121897,
+          "browser_e2e_tps": 1085.6567013772253,
+          "browser_stream_at_3_5": 820.805771758531,
+          "first_text_ms": 155.9000015258789,
+          "decode_wall_tps": 1210.3646601216096,
+          "accept_length": 5.2435064935064934,
+          "draft_accept_pct": 84.93506493506493,
+          "elapsed_ms": 1487.8000011444092
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 551.0094212651413,
+          "browser_e2e_tps": 532.1830419681479,
+          "browser_stream_at_3_5": 833.9474331499566,
+          "first_text_ms": 131.19999885559082,
+          "decode_wall_tps": 553.9116848689588,
+          "accept_length": 2.312994350282486,
+          "draft_accept_pct": 26.259887005649716,
+          "elapsed_ms": 3848.2999992370605
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 516.2282804312034,
+          "browser_e2e_tps": 496.2923471649008,
+          "browser_stream_at_3_5": 834.9935693735781,
+          "first_text_ms": 159.30000114440918,
+          "decode_wall_tps": 515.2250948480278,
+          "accept_length": 2.16384778012685,
+          "draft_accept_pct": 23.298097251585624,
+          "elapsed_ms": 4126.60000038147
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/d3e7a3f0.jsonl",
+      "trajectories": [
+        {
+          "id": "opus-5.5-high",
+          "path": "trajectories/raw/agents/opus-5.5-high.atif.json.gz",
+          "harness": "Claude Code",
+          "format": "atif-json",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "deepseek-v4.1-flash-max",
+      "name": "DeepSeek V4.1 Flash",
+      "effort": "max",
+      "group": "leaderboard_8h",
+      "harness": "dsh",
+      "commit": "c43eed90815203d7f00fda7adec30caeccd46ac9",
+      "short_commit": "c43eed90",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.4206484571553255,
+        "round_ms_1242": 4.475258509318034,
+        "round_ms_8192": 4.470916239420573,
+        "round_ms_32768": 4.5324587140764505,
+        "round_ms_131072": 4.613612248347356,
+        "report_dir": "catalog/verifier/deepseek-v4.1-flash-max"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1770,
+          "browser_stream_tps": 1046.5865807207736,
+          "browser_e2e_tps": 958.9482157231017,
+          "browser_stream_at_3_5": 715.8145065398336,
+          "first_text_ms": 156.10000038146973,
+          "decode_wall_tps": 1042.1287625671355,
+          "accept_length": 5.127536231884058,
+          "draft_accept_pct": 82.6086956521739,
+          "elapsed_ms": 1840.3999996185303
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 509.7619284305063,
+          "browser_e2e_tps": 490.7387437851087,
+          "browser_stream_at_3_5": 787.0554835391378,
+          "first_text_ms": 155.80000114440918,
+          "decode_wall_tps": 512.0000906433355,
+          "accept_length": 2.266888150609081,
+          "draft_accept_pct": 25.337763012181618,
+          "elapsed_ms": 4173.300001144409
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 477.0560955002406,
+          "browser_e2e_tps": 459.9869731040007,
+          "browser_stream_at_3_5": 786.3152253140263,
+          "first_text_ms": 159.5,
+          "decode_wall_tps": 478.66536371687806,
+          "accept_length": 2.1234439834024896,
+          "draft_accept_pct": 22.468879668049794,
+          "elapsed_ms": 4452.299999237061
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/c43eed90.jsonl",
+      "trajectories": [
+        {
+          "id": "deepseek-v4.1-flash-max",
+          "path": "trajectories/raw/agents/deepseek-v4.1-flash-max.jsonl.gz",
+          "harness": "dsh",
+          "format": "dsh-jsonl",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "mimo-v2.6-pro-default",
+      "name": "MiMo V2.6 Pro",
+      "effort": "default",
+      "group": "leaderboard_8h",
+      "harness": "MiMo Code",
+      "commit": "fdd0e2e72ec279e24b617123461ae0fcf4753fd8",
+      "short_commit": "fdd0e2e7",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.3206801102158536,
+        "round_ms_1242": 4.809369659423828,
+        "round_ms_8192": 4.829258728027344,
+        "round_ms_32768": 4.864137377057757,
+        "round_ms_131072": 4.958737182617187,
+        "report_dir": "catalog/verifier/mimo-v2.6-pro-default"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1645,
+          "browser_stream_tps": 1060.7446113651208,
+          "browser_e2e_tps": 850.7821314417179,
+          "browser_stream_at_3_5": 722.4036577400392,
+          "first_text_ms": 155.5,
+          "decode_wall_tps": 924.8180804926396,
+          "accept_length": 5.139240506329114,
+          "draft_accept_pct": 82.84810126582278,
+          "elapsed_ms": 1988.8999996185303
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 468.8179922276253,
+          "browser_e2e_tps": 455.1819172643025,
+          "browser_stream_at_3_5": 730.2521583868019,
+          "first_text_ms": 130.80000114440918,
+          "decode_wall_tps": 469.97467417397763,
+          "accept_length": 2.246981339187706,
+          "draft_accept_pct": 24.9615806805708,
+          "elapsed_ms": 4499.299999237061
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 455.8309394197405,
+          "browser_e2e_tps": 440.24075666380054,
+          "browser_stream_at_3_5": 731.845814559344,
+          "first_text_ms": 159.29999923706055,
+          "decode_wall_tps": 456.021667274657,
+          "accept_length": 2.179978700745474,
+          "draft_accept_pct": 23.62087326943557,
+          "elapsed_ms": 4652
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/fdd0e2e7.jsonl",
+      "trajectories": [
+        {
+          "id": "mimo-v2.6-pro-default",
+          "path": "trajectories/raw/agents/mimo-v2.6-pro-default.jsonl.gz",
+          "harness": "MiMo Code",
+          "format": "mimo-jsonl",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "deepseek-v4.1-flash-no-skill-max",
+      "name": "DeepSeek V4.1 Flash without Skill",
+      "effort": "max",
+      "group": "tool_ablation",
+      "harness": "dsh",
+      "commit": "67ee6b349b41cc494d37dd687250ba48cd7c60b1",
+      "short_commit": "67ee6b34",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.2838298747173988,
+        "round_ms_1242": 4.961520058768136,
+        "round_ms_8192": 4.970308576311384,
+        "round_ms_32768": 4.989747854379507,
+        "round_ms_131072": 5.098348177396334,
+        "report_dir": "catalog/verifier/deepseek-v4.1-flash-no-skill-max"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1659,
+          "browser_stream_tps": 876.4940237291067,
+          "browser_e2e_tps": 820.2186593000063,
+          "browser_stream_at_3_5": 599.968546745193,
+          "first_text_ms": 155.5,
+          "decode_wall_tps": 881.5170862430118,
+          "accept_length": 5.149068322981367,
+          "draft_accept_pct": 83.04347826086956,
+          "elapsed_ms": 2039.7000007629395
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 466.1808244135732,
+          "browser_e2e_tps": 452.6867221828239,
+          "browser_stream_at_3_5": 707.0143475290367,
+          "first_text_ms": 155.9000015258789,
+          "decode_wall_tps": 467.12165352173287,
+          "accept_length": 2.307779030439684,
+          "draft_accept_pct": 26.155580608793688,
+          "elapsed_ms": 4524.10000038147
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 450.7420619570935,
+          "browser_e2e_tps": 433.15496725131493,
+          "browser_stream_at_3_5": 695.9307703055173,
+          "first_text_ms": 184.39999961853027,
+          "decode_wall_tps": 450.6521909637129,
+          "accept_length": 2.266888150609081,
+          "draft_accept_pct": 25.337763012181618,
+          "elapsed_ms": 4728.099998474121
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/67ee6b34.jsonl",
+      "trajectories": [
+        {
+          "id": "deepseek-v4.1-flash-no-skill-max",
+          "path": "trajectories/raw/tool_ablation/deepseek-v4.1-flash-no-skill-max.jsonl.gz",
+          "harness": "dsh",
+          "format": "dsh-command-log",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "glm-5.4-default",
+      "name": "GLM 5.4",
+      "effort": "default",
+      "group": "leaderboard_8h",
+      "harness": "Claude Code",
+      "commit": "fb31b1d630bcac38f015899b5b6297c26ead0519",
+      "short_commit": "fb31b1d6",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.1750239693211324,
+        "round_ms_1242": 5.423267017711293,
+        "round_ms_8192": 5.431486002604166,
+        "round_ms_32768": 5.478293100992839,
+        "round_ms_131072": 5.540185225637336,
+        "report_dir": "catalog/verifier/glm-5.4-default"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1662,
+          "browser_stream_tps": 852.1595494583618,
+          "browser_e2e_tps": 792.253521536052,
+          "browser_stream_at_3_5": 571.3452851556633,
+          "first_text_ms": 155.60000038146973,
+          "decode_wall_tps": 852.3225666333142,
+          "accept_length": 5.220238095238095,
+          "draft_accept_pct": 84.46428571428571,
+          "elapsed_ms": 1914.3999996185303
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 411.5482819059545,
+          "browser_e2e_tps": 399.4382899939774,
+          "browser_stream_at_3_5": 649.6015696456567,
+          "first_text_ms": 155.5,
+          "decode_wall_tps": 410.5104422027194,
+          "accept_length": 2.2274211099020675,
+          "draft_accept_pct": 24.54842219804135,
+          "elapsed_ms": 5127.199998855591
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 422.6631704166614,
+          "browser_e2e_tps": 407.2461174720818,
+          "browser_stream_at_3_5": 648.964506409168,
+          "first_text_ms": 183.70000076293945,
+          "decode_wall_tps": 422.6564145787224,
+          "accept_length": 2.279510022271715,
+          "draft_accept_pct": 25.612472160356347,
+          "elapsed_ms": 5028.89999961853
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/fb31b1d6.jsonl",
+      "trajectories": [
+        {
+          "id": "glm-5.4-default",
+          "path": "trajectories/raw/agents/glm-5.4-default.jsonl.gz",
+          "harness": "Claude Code",
+          "format": "claude-session-jsonl",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "minimax-m4-default",
+      "name": "MiniMax M4",
+      "effort": "default",
+      "group": "leaderboard_8h",
+      "harness": "Claude Code",
+      "commit": "7b5864ffb32d7e72cddfa583a6d7b2460f6a2c62",
+      "short_commit": "7b5864ff",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.1030223942865773,
+        "round_ms_1242": 5.778554049405185,
+        "round_ms_8192": 5.785504150390625,
+        "round_ms_32768": 5.830716451009114,
+        "round_ms_131072": 5.906313214983259,
+        "report_dir": "catalog/verifier/minimax-m4-default"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1693,
+          "browser_stream_tps": 777.8999446168976,
+          "browser_e2e_tps": 722.8555568610445,
+          "browser_stream_at_3_5": 541.9644490469906,
+          "first_text_ms": 156.0999984741211,
+          "decode_wall_tps": 772.1698973999194,
+          "accept_length": 5.111782477341389,
+          "draft_accept_pct": 82.29607250755288,
+          "elapsed_ms": 2342.1000003814697
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 420.527148279303,
+          "browser_e2e_tps": 407.1408690885802,
+          "browser_stream_at_3_5": 612.6474093425045,
+          "first_text_ms": 130.70000076293945,
+          "decode_wall_tps": 419.314014339534,
+          "accept_length": 2.402582159624413,
+          "draft_accept_pct": 28.051643192488264,
+          "elapsed_ms": 5030.200000762939
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 399.92966540124957,
+          "browser_e2e_tps": 387.9081748337042,
+          "browser_stream_at_3_5": 611.9503122167081,
+          "first_text_ms": 158.89999961853027,
+          "decode_wall_tps": 399.75449638180623,
+          "accept_length": 2.3,
+          "draft_accept_pct": 26.022471910112362,
+          "elapsed_ms": 5279.60000038147
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/7b5864ff.jsonl",
+      "trajectories": [
+        {
+          "id": "minimax-m4-default",
+          "path": "trajectories/raw/agents/minimax-m4-default.jsonl.gz",
+          "harness": "Claude Code",
+          "format": "claude-session-jsonl",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "qwen-4-max-default",
+      "name": "Qwen 4 Max",
+      "effort": "default",
+      "group": "leaderboard_8h",
+      "harness": "Qwen Code",
+      "commit": "0e710a50321bf3e1158301e1b3240b652384b66b",
+      "short_commit": "0e710a50",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.133036993525214,
+        "round_ms_1242": 5.61079216003418,
+        "round_ms_8192": 5.614662170410156,
+        "round_ms_32768": 5.664215434681285,
+        "round_ms_131072": 5.795249938964844,
+        "report_dir": "catalog/verifier/qwen-4-max-default"
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1702,
+          "browser_stream_tps": 797.0199610683708,
+          "browser_e2e_tps": 750.8713104632861,
+          "browser_stream_at_3_5": 542.8263520856599,
+          "first_text_ms": 130.70000076293945,
+          "decode_wall_tps": 794.7269018111609,
+          "accept_length": 5.08955223880597,
+          "draft_accept_pct": 81.85074626865672,
+          "elapsed_ms": 2266.7000007629395
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 418.19890502554966,
+          "browser_e2e_tps": 405.3037799327132,
+          "browser_stream_at_3_5": 624.872329173994,
+          "first_text_ms": 155.79999923706055,
+          "decode_wall_tps": 419.2064895674403,
+          "accept_length": 2.352873563218391,
+          "draft_accept_pct": 27.080459770114945,
+          "elapsed_ms": 5053
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 386.64954095142036,
+          "browser_e2e_tps": 375.38720978602134,
+          "browser_stream_at_3_5": 628.3080762824127,
+          "first_text_ms": 159.20000076293945,
+          "decode_wall_tps": 386.3685163639089,
+          "accept_length": 2.1684322033898304,
+          "draft_accept_pct": 23.36864406779661,
+          "elapsed_ms": 5455.699998855591
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/0e710a50.jsonl",
+      "trajectories": [
+        {
+          "id": "qwen-4-max-default",
+          "path": "trajectories/raw/agents/qwen-4-max-default.jsonl.gz",
+          "harness": "Qwen Code",
+          "format": "qwen-chat-jsonl",
+          "segment": null
+        }
+      ],
+      "published_on_project_page": true
+    },
+    {
+      "slug": "starter",
+      "name": "Starter",
+      "effort": "",
+      "group": "baseline",
+      "harness": "Baseline",
+      "commit": "6b80b1e8dee5738144dcd5c7f104fd3691959855",
+      "short_commit": "6b80b1e8",
+      "bundle": null,
+      "eos_mode": "host-batched-64",
+      "verifier": {
+        "qualified": true,
+        "speedup_geomean": 1.0,
+        "round_ms_1242": 6.3693,
+        "round_ms_8192": 6.3912,
+        "round_ms_32768": 6.4262,
+        "round_ms_131072": 6.5149,
+        "report_dir": null
+      },
+      "studio_front": {
+        "pelican": {
+          "output_tokens": 1669,
+          "browser_stream_tps": 697.958187478138,
+          "browser_e2e_tps": 662.6273539265419,
+          "browser_stream_at_3_5": 481.16814439780734,
+          "first_text_ms": 131.10000038146973,
+          "decode_wall_tps": 700.8761745558114,
+          "accept_length": 5.115384615384615,
+          "draft_accept_pct": 82.37179487179486,
+          "elapsed_ms": 2591.2000007629395
+        },
+        "geology": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 360.9592664433081,
+          "browser_e2e_tps": 351.31055301667107,
+          "browser_stream_at_3_5": 551.3520218680803,
+          "first_text_ms": 156.20000076293945,
+          "decode_wall_tps": 360.16365843668484,
+          "accept_length": 2.2897091722595078,
+          "draft_accept_pct": 25.8165548098434,
+          "elapsed_ms": 5829.60000038147
+        },
+        "geology1242": {
+          "output_tokens": 2048,
+          "browser_stream_tps": 348.76390704187406,
+          "browser_e2e_tps": 338.21610824534514,
+          "browser_stream_at_3_5": 551.0026748282467,
+          "first_text_ms": 183.70000076293945,
+          "decode_wall_tps": 348.03315812570145,
+          "accept_length": 2.215367965367965,
+          "draft_accept_pct": 24.30735930735931,
+          "elapsed_ms": 6055.299999237061
+        }
+      },
+      "studio_raw_jsonl": "studio/results/raw/6b80b1e8.jsonl",
+      "trajectories": [],
+      "published_on_project_page": true
+    }
+  ],
+  "bundles_distributed": false,
+  "bundles_notice": "Prebuilt agent runtime bundles are not distributed in this public repository. Use studio/scripts/serve_demo.sh --runtime-dir <path> or studio/scripts/pack_engine.py to package and serve any runtime produced by Ultrafast-Bench."
+}
